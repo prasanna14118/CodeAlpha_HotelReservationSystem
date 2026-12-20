@@ -89,38 +89,39 @@ public final class Ui {
                 style("      ★  H O T E L   R E S E R V A T I O N   S Y S T E M  ★", BRIGHT_YELLOW, BOLD), 74));
         System.out.println(mid);
         System.out.println(boxLine(centerText(
-                style("✨  Built for CodeAlpha Java Internship  •  JDK 17+  •  Console Edition", BRIGHT_WHITE), 74),
+                style("Built for CodeAlpha Java Internship  •  JDK 17+  •  Console Edition", BRIGHT_WHITE), 74),
                 74));
         System.out.println(bot);
         System.out.println();
     }
 
     /**
-     * Prints the boxed main menu with Unicode borders and emojis.
+     * Prints the boxed main menu with Unicode borders.
      */
     public static void printMenu() {
         int innerWidth = 44;
         String border = "═".repeat(innerWidth);
         System.out.println(style("╔" + border + "╗", CYAN, BOLD));
-        System.out.println(boxLine(centerText(style("🏨  MAIN MENU", BRIGHT_YELLOW, BOLD), innerWidth), innerWidth));
+        System.out.println(boxLine(centerText(style("MAIN MENU", BRIGHT_YELLOW, BOLD), innerWidth), innerWidth));
         System.out.println(style("╠" + border + "╣", CYAN, BOLD));
-        System.out.println(boxLine("  " + style("1.", BRIGHT_CYAN, BOLD) + " 🔍  Search available rooms", innerWidth));
-        System.out.println(boxLine("  " + style("2.", BRIGHT_CYAN, BOLD) + " 🛏️  Book a room", innerWidth));
-        System.out.println(boxLine("  " + style("3.", BRIGHT_CYAN, BOLD) + " 📄  View booking details", innerWidth));
-        System.out.println(boxLine("  " + style("4.", BRIGHT_CYAN, BOLD) + " ❌  Cancel a reservation", innerWidth));
-        System.out.println(boxLine("  " + style("5.", BRIGHT_CYAN, BOLD) + " 📋  View all reservations", innerWidth));
+        System.out.println(boxLine("  " + style("1.", BRIGHT_CYAN, BOLD) + " Search available rooms", innerWidth));
+        System.out.println(boxLine("  " + style("2.", BRIGHT_CYAN, BOLD) + " Book a room", innerWidth));
+        System.out.println(boxLine("  " + style("3.", BRIGHT_CYAN, BOLD) + " View booking details", innerWidth));
+        System.out.println(boxLine("  " + style("4.", BRIGHT_CYAN, BOLD) + " Cancel a reservation", innerWidth));
+        System.out.println(boxLine("  " + style("5.", BRIGHT_CYAN, BOLD) + " View all reservations", innerWidth));
         System.out.println(
-                boxLine("  " + style("6.", BRIGHT_CYAN, BOLD) + " 💎  View room categories & prices", innerWidth));
-        System.out.println(boxLine("  " + style("7.", BRIGHT_CYAN, BOLD) + " 🚪  Save and exit", innerWidth));
+                boxLine("  " + style("6.", BRIGHT_CYAN, BOLD) + " View room categories & prices", innerWidth));
+        System.out.println(boxLine("  " + style("7.", BRIGHT_CYAN, BOLD) + " Save and exit", innerWidth));
         System.out.println(style("╚" + border + "╝", CYAN, BOLD));
     }
 
     public static void printSectionHeader(String title) {
-        int width = Math.max(46, visibleWidth(title) + 6);
+        String cleanTitle = stripEmojis(title);
+        int width = Math.max(46, visibleWidth(cleanTitle) + 6);
         System.out.println();
         System.out.println(style("╭" + "─".repeat(width) + "╮", CYAN));
-        System.out
-                .println(style("│ ", CYAN) + padRight(style(title, BRIGHT_CYAN, BOLD), width - 2) + style(" │", CYAN));
+        System.out.println(
+                style("│ ", CYAN) + padRight(style(cleanTitle, BRIGHT_CYAN, BOLD), width - 2) + style(" │", CYAN));
         System.out.println(style("╰" + "─".repeat(width) + "╯", CYAN));
     }
 
@@ -232,7 +233,7 @@ public final class Ui {
      * descriptions.
      */
     public static void printRoomCategories(List<Room> allRooms) {
-        printSectionHeader("💎  ROOM CATEGORIES & PRICING");
+        printSectionHeader("ROOM CATEGORIES & PRICING");
 
         Map<String, List<Room>> grouped = new LinkedHashMap<>();
         for (Room room : allRooms) {
@@ -291,7 +292,7 @@ public final class Ui {
         System.out.println();
         System.out.println(style("╔" + border + "╗", BRIGHT_CYAN, BOLD));
         System.out.println(boxLine(centerText(
-                style("🧾  HOTEL RESERVATION RECEIPT", BRIGHT_YELLOW, BOLD), innerWidth), innerWidth));
+                style("HOTEL RESERVATION RECEIPT", BRIGHT_YELLOW, BOLD), innerWidth), innerWidth));
         System.out.println(style("╠" + border + "╣", BRIGHT_CYAN, BOLD));
         System.out.println(boxLine(kvRow("Reservation ID",
                 style(reservation.getReservationId(), BRIGHT_WHITE, BOLD), innerWidth), innerWidth));
@@ -335,7 +336,7 @@ public final class Ui {
         System.out.println();
         System.out.println(style("╔" + border + "╗", BRIGHT_YELLOW, BOLD));
         System.out.println(styledBoxLine(centerText(
-                style("❌  RESERVATION CANCELLED", BRIGHT_RED, BOLD), innerWidth), innerWidth, BRIGHT_YELLOW));
+                style("RESERVATION CANCELLED", BRIGHT_RED, BOLD), innerWidth), innerWidth, BRIGHT_YELLOW));
         System.out.println(style("╠" + border + "╣", BRIGHT_YELLOW, BOLD));
         System.out.println(styledBoxLine(kvRow("Reservation ID",
                 reservation.getReservationId(), innerWidth), innerWidth, BRIGHT_YELLOW));
@@ -358,7 +359,7 @@ public final class Ui {
      * Prints all reservations in a compact formatted table.
      */
     public static void printReservationsTable(List<Reservation> reservations) {
-        printSectionHeader("📋  ALL RESERVATIONS");
+        printSectionHeader("ALL RESERVATIONS");
         if (reservations.isEmpty()) {
             printInfo("No reservations have been made yet.");
             return;
@@ -462,7 +463,7 @@ public final class Ui {
         System.out.println();
         System.out.println(style("╔" + border + "╗", BRIGHT_CYAN, BOLD));
         System.out.println(boxLine(centerText(
-                style("✨  Thank you for choosing our hotel!  ✨", BRIGHT_YELLOW, BOLD), innerWidth), innerWidth));
+                style("Thank you for choosing our hotel!", BRIGHT_YELLOW, BOLD), innerWidth), innerWidth));
         System.out.println(boxLine(centerText(
                 style("Built for CodeAlpha Java Internship", BRIGHT_WHITE), innerWidth), innerWidth));
         System.out.println(style("╚" + border + "╝", BRIGHT_CYAN, BOLD));
@@ -567,6 +568,22 @@ public final class Ui {
             }
         }
         return width;
+    }
+
+    private static String stripEmojis(String text) {
+        if (text == null) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < text.length();) {
+            int cp = text.codePointAt(i);
+            i += Character.charCount(cp);
+            if (cp == 0xFE0F || cp == 0xFE0E || cp == 0x200D || isWideEmoji(cp)) {
+                continue;
+            }
+            sb.appendCodePoint(cp);
+        }
+        return sb.toString().trim();
     }
 
     private static boolean isWideEmoji(int cp) {
