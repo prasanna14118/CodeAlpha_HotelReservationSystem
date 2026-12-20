@@ -1,0 +1,5 @@
+# Compiled Java bytecode
+*.class
+
+# Serialized hotel reservation data
+hotel_data.dat
